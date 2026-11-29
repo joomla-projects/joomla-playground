@@ -10,6 +10,7 @@ import { PHP_VERSIONS, blueprintFromUrl } from './blueprint.js';
 import { parseMail } from './mail.js';
 import { forgetToken, gitHubHeaders, rememberToken, rememberedToken } from './github-token.js';
 import { askText, closeOnBackdropClick, confirmAction, tell } from './dialogs.js';
+import { hardToTestAreas, hardToTestWarning } from './pull-request-areas.js';
 
 const base = new URL('./', location.href);
 
@@ -60,7 +61,8 @@ let playground = null;
 
 /** The pull request of joomla-cms this playground tests (?pr=), or null: { number, method: "patchtester", test },
  *  test being the id of the Patch Tester's record while the pull request is applied; or { number, method: "package",
- *  package: { folder, built }, applied } for Joomla CI's build of it (see pullRequestMethod()). */
+ *  package: { folder, built }, applied } for Joomla CI's build of it (see pullRequestMethod()); warning says which
+ *  parts it changes that the playground cannot test fully (pull-request-areas.js), or is null. */
 let pullRequest = null;
 
 /**
@@ -599,7 +601,7 @@ const PACKAGE_FOLDER = /^https:\/\/artifacts\.joomla\.org\/drone\/joomla\/joomla
  * running, or was deleted: the CI keeps them about two weeks). Kept for the tab, so starting over asks GitHub only once.
  */
 async function pullRequestInfo(number) {
-  const key = `joomla-playground-pr-v3-${number}`;
+  const key = `joomla-playground-pr-v4-${number}`;
 
   try {
     const cached = JSON.parse(sessionStorage.getItem(key));
@@ -628,6 +630,7 @@ async function pullRequestInfo(number) {
       labels,
       needsBuild: labels.some((label) => BUILD_LABELS.includes(label.toLowerCase())),
       package: pull.head?.sha ? await pullRequestPackageInfo(pull.head.sha) : null,
+      areas: await pullRequestAreas(number, pull.changed_files ?? 0),
     };
 
     if (info.package && info.branch) {
@@ -688,6 +691,30 @@ async function pullRequestPackageInfo(sha) {
   } catch {
     return undefined;
   }
+}
+
+/**
+ * The parts of Joomla a pull request changes that the playground cannot test fully (pull-request-areas.js), from its
+ * list of files: 100 a page, at most 3 pages. Null when GitHub does not answer: then there is no warning.
+ */
+async function pullRequestAreas(number, count) {
+  const paths = [];
+
+  try {
+    for (let page = 1; page <= Math.min(3, Math.ceil(count / 100)); page++) {
+      const response = await fetch(`https://api.github.com/repos/joomla/joomla-cms/pulls/${number}/files?per_page=100&page=${page}`, { headers: gitHubHeaders() });
+
+      if (!response.ok) {
+        return null;
+      }
+
+      paths.push(...(await response.json()).map((file) => file.filename));
+    }
+  } catch {
+    return null;
+  }
+
+  return hardToTestAreas(paths);
 }
 
 /**
@@ -793,6 +820,7 @@ async function showPullRequest(number, info, method = 'patchtester') {
   pullRequest = method === 'package'
     ? { number, method, package: info.package, branch: info.branch, applied: (await call('pullRequestPackage', { pullRequest: number })).applied }
     : { number, method, test: await call('pullRequestTest', { pullRequest: number }) };
+  pullRequest.warning = hardToTestWarning(info?.areas, method);
   elements.pullRequestLink.textContent = `PR #${number}`;
   elements.pullRequestLink.href = info?.url ?? `https://github.com/joomla/joomla-cms/pull/${number}`;
   elements.pullRequestLink.title = info
@@ -812,7 +840,7 @@ function renderPullRequest() {
       ? `Put the original files back (changes to the database stay), and show this page again`
       : `Lay the build of PR #${pullRequest.number} by Joomla's CI (${built}) over the site, with its built JavaScript, CSS and Composer packages, and show this page again${
           pullRequest.package.behind > 0 ? `.\nThe PR is ${pullRequest.package.behind} commit${pullRequest.package.behind === 1 ? '' : 's'} behind ${pullRequest.branch}: the files it replaces are taken back to before those commits.` : ''
-        }`;
+        }${pullRequest.warning ? `\n\n${pullRequest.warning}.` : ''}`;
 
     return;
   }
@@ -820,7 +848,7 @@ function renderPullRequest() {
   elements.pullRequestToggle.textContent = pullRequest.test ? 'Revert patch' : 'Apply patch';
   elements.pullRequestToggle.title = pullRequest.test
     ? `Undo the changes of PR #${pullRequest.number}, and show this page again`
-    : `Apply the changes of PR #${pullRequest.number} with the Patch Tester, and show this page again`;
+    : `Apply the changes of PR #${pullRequest.number} with the Patch Tester, and show this page again${pullRequest.warning ? `\n\n${pullRequest.warning}.` : ''}`;
 }
 
 /**
@@ -1111,7 +1139,7 @@ async function start() {
     await showPullRequest(blueprint.pullRequest, info, method);
   }
 
-  const notes = [warning ?? branch?.note, methodNote].filter(Boolean);
+  const notes = [warning ?? branch?.note, methodNote, pullRequest?.warning].filter(Boolean);
 
   if (notes.length) {
     setStatus(notes.join(' · '), true);

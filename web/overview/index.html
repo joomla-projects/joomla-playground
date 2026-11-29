@@ -452,6 +452,12 @@
         two weeks; without it, or for a branch the playground doesn't have, you get the Patch Tester with a note.
         When the pull request is behind its branch, the playground says so: the build also takes the files that
         changed since then back to the pull request's state.</p>
+      <h3>What the playground can't test fully</h3>
+      <p>A pull request that changes the database (SQL files), the installation, Joomla Update, the command line or
+        the web services API gets a warning when it opens: read its testing instructions first. The playground's
+        database is SQLite with MySQL emulated, so it doesn't test SQL on MySQL, MariaDB or PostgreSQL.
+        <strong>Apply build</strong> runs the pull request's database updates; the Patch Tester doesn't. Revert never
+        undoes database changes: <strong>Start over</strong> gives a fresh site.</p>
       <h3>A GitHub token</h3>
       <p>Without a token, GitHub allows the Patch Tester 60 requests an hour; one <strong>Fetch Data</strong> uses
         about four. Click <strong>GitHub token…</strong> in the playground's toolbar and enter one: this browser

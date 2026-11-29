@@ -959,17 +959,34 @@ async function runDatabaseUpdates() {
   try {
     const response = await serialized(() =>
       runPhp(state.php, `
+        // Joomla's console application closes itself without STDIN and STDOUT (see consoleRunner() in site-api.js).
+        defined('STDIN') || define('STDIN', fopen('php://memory', 'r'));
+        defined('STDOUT') || define('STDOUT', fopen('php://memory', 'w'));
+        defined('STDERR') || define('STDERR', STDOUT);
         ${joomlaPhp(DOCUMENT_ROOT)}
-        $extension = \\Joomla\\CMS\\Extension\\ExtensionHelper::getExtensionRecord('joomla', 'file');
-        $manifest  = simplexml_load_file(JPATH_ADMINISTRATOR . '/manifests/files/joomla.xml');
-        $installer = \\Joomla\\CMS\\Installer\\Installer::getInstance();
-        $installer->setPath('extension_root', JPATH_ROOT);
-        $result = $installer->parseSchemaUpdates($manifest->update->schemas, $extension->extension_id);
-        echo json_encode(['ok' => $result !== false, 'message' => $result === false ? 'Joomla could not run the update queries' : 'Update queries run: ' . (int) $result]);
+        try {
+            // The installer's tables need an application (for its event dispatcher), which the framework alone does
+            // not start: Joomla's console application, as cli/joomla.php starts it.
+            $container = \\Joomla\\CMS\\Factory::getContainer();
+            foreach (['session', 'JSession', \\Joomla\\CMS\\Session\\Session::class, \\Joomla\\Session\\Session::class, \\Joomla\\Session\\SessionInterface::class] as $alias) {
+                $container->alias($alias, 'session.cli');
+            }
+            \\Joomla\\CMS\\Factory::$application = $container->get(\\Joomla\\Console\\Application::class);
+            $extension = \\Joomla\\CMS\\Extension\\ExtensionHelper::getExtensionRecord('joomla', 'file');
+            $manifest  = simplexml_load_file(JPATH_ADMINISTRATOR . '/manifests/files/joomla.xml');
+            $installer = \\Joomla\\CMS\\Installer\\Installer::getInstance();
+            $installer->setPath('extension_root', JPATH_ROOT);
+            $result = $installer->parseSchemaUpdates($manifest->update->schemas, $extension->extension_id);
+            $answer = ['ok' => $result !== false, 'message' => $result === false ? 'Joomla could not run the update queries' : 'Update queries run: ' . (int) $result];
+        } catch (\\Throwable $e) {
+            $answer = ['ok' => false, 'message' => $e->getMessage() . ' (' . basename($e->getFile()) . ':' . $e->getLine() . ')'];
+        }
+        echo '<<<RESULT', json_encode($answer), 'RESULT>>>';
       `)
     );
+    const match = /<<<RESULT(.*)RESULT>>>/s.exec(response.text);
 
-    return JSON.parse(response.text.slice(response.text.indexOf('{')));
+    return match ? JSON.parse(match[1]) : { ok: false, message: response.text.trim().slice(0, 500) || 'no answer' };
   } catch (error) {
     return { ok: false, message: String(error?.message ?? error).slice(0, 500) };
   }

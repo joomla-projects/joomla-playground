@@ -18,6 +18,7 @@
     "test:zip": "node --test tests/zip/zip-ranges.test.mjs",
     "proxy:dev": "node proxy/dev-server.mjs",
     "test:scripts": "node --test tests/scripts/update-joomla-versions.test.mjs",
+    "test:web": "node --test tests/web/pull-request-areas.test.mjs",
     "joomla:versions": "node scripts/update-joomla-versions.mjs",
     "demos": "node scripts/build-demos.mjs"
   },
