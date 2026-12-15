@@ -240,7 +240,10 @@ describe('Joomla Playground in the browser', () => {
       () => location.search === '?site=persistence-test' && document.querySelector('#status').textContent.includes('saved as'),
       null,
       { timeout: 120000 }
-    );
+    ).catch(async (error) => {
+      // DEBUG (Firefox): what the page showed instead.
+      throw new Error(`${error.message}\nstatus: ${await page.locator('#status').textContent()}\nsearch: ${await page.evaluate(() => location.search)}\ndialog open: ${await page.locator('#ask-dialog[open]').count()}`);
+    });
     console.log(`saving took ${Date.now() - saveStarted} ms`);
 
     await page.reload();
@@ -583,6 +586,8 @@ describe('Blueprints', () => {
 
     assert.equal(result.blueprintError, null);
 
+    // DEBUG (Firefox): is the playground's page itself controlled by the service worker?
+    console.log('DEBUG controlled:', await tab.evaluate(() => !!navigator.serviceWorker.controller), 'siteUrl:', result.siteUrl);
     const html = await tab.evaluate(async (siteUrl) => (await fetch(`${siteUrl}/administrator/index.php`)).text(), result.siteUrl);
 
     assert.match(html, /<html[^>]* lang="nl-nl"/, 'The administrator is in Dutch');
