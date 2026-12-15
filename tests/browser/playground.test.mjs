@@ -1,6 +1,7 @@
-// Browser tests of the Joomla Playground: the production build (web/dist) in headless Chrome.
+// Browser tests of the Joomla Playground: the production build (web/dist) in headless Chrome, or in Firefox.
 //
-// Needs: npm run bundle && npm run web:build, and Google Chrome (or CHROME_PATH).
+// Needs: npm run bundle && npm run web:build, and Google Chrome (or CHROME_PATH); for Firefox
+// PLAYGROUND_TEST_BROWSER=firefox and Playwright's Firefox (npx playwright-core install firefox).
 // Run:   npm run test:browser (node --test with the file named: Node 22+ does not take a folder)
 
 import { after, before, describe, test } from 'node:test';
@@ -10,7 +11,7 @@ import { createHash } from 'node:crypto';
 import { existsSync, mkdirSync, readFileSync, rmSync, statSync, writeFileSync } from 'node:fs';
 import { createServer } from 'node:net';
 import { fileURLToPath } from 'node:url';
-import { chromium } from 'playwright-core';
+import { chromium, firefox } from 'playwright-core';
 
 const root = fileURLToPath(new URL('../..', import.meta.url));
 // A free port unless PLAYGROUND_TEST_PORT says otherwise: a fixed port could reach the server of another checkout.
@@ -44,9 +45,10 @@ describe('Joomla Playground in the browser', () => {
     });
     await waitForServer(appUrl);
 
-    browser = await chromium.launch(
-      process.env.CHROME_PATH ? { executablePath: process.env.CHROME_PATH } : { channel: 'chrome' }
-    );
+    // PLAYGROUND_TEST_BROWSER=firefox runs the tests in Playwright's Firefox (npx playwright-core install firefox).
+    browser = process.env.PLAYGROUND_TEST_BROWSER === 'firefox'
+      ? await firefox.launch()
+      : await chromium.launch(process.env.CHROME_PATH ? { executablePath: process.env.CHROME_PATH } : { channel: 'chrome' });
     // One browser context for all tabs: they share the service worker, storage (OPFS) and locks.
     page = await (await browser.newContext()).newPage();
     page.on('pageerror', (error) => console.log('[pageerror]', error.message));

@@ -65,8 +65,13 @@ jobs:
         run: cat build/php-server.log || true
 
   browser:
-    name: Browser playground (Chrome)
+    name: Browser playground (${{ matrix.browser }})
     runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        # Chrome is on the runner; Firefox is Playwright's build of it.
+        browser: [Chrome, Firefox]
 
     steps:
       - uses: actions/checkout@v4
@@ -91,7 +96,12 @@ jobs:
       - run: composer install --no-interaction --no-progress
       - run: npm ci --no-audit --no-fund
 
+      - name: Playwright's Firefox
+        if: matrix.browser == 'Firefox'
+        run: npx playwright-core install --with-deps firefox
+
       - name: CORS proxy and script tests
+        if: matrix.browser == 'Chrome'
         run: |
           npm run test:proxy
           npm run test:scripts
@@ -106,10 +116,14 @@ jobs:
 
       # After the bundle: its Full Packages are in .cache/, to read with the zip reader as PHP does.
       - name: Zip reader tests
+        if: matrix.browser == 'Chrome'
         run: npm run test:zip
 
       - name: Site API tests (PHP in WebAssembly in Node, on the bundle)
+        if: matrix.browser == 'Chrome'
         run: npm run test:site-api
 
       - name: Browser tests
         run: npm run test:browser
+        env:
+          PLAYGROUND_TEST_BROWSER: ${{ matrix.browser == 'Firefox' && 'firefox' || '' }}
