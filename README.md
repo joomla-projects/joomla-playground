@@ -3,11 +3,11 @@
 A complete Joomla site in your browser tab: no server, no installation, no account. Try a Joomla version, test
 an idea, show something to someone, and throw it away, or keep it in your browser for later.
 
-**Start here:** <https://joomla-projects.github.io/joomla-playground/>. That address shows the overview (at
+**Start here:** <https://playground.joomla.org/>. That address shows the overview (at
 `/overview/`): the demos, the guided tours, testing a pull request and the other possibilities. The title in the
 playground's toolbar links to it.
 
-**Open an empty playground:** <https://joomla-projects.github.io/joomla-playground/?new>. Every address with
+**Open an empty playground:** <https://playground.joomla.org/?new>. Every address with
 parameters starts a playground (see [Setting up a playground with a link](#setting-up-a-playground-with-a-link)).
 
 After a few seconds you see Joomla's administrator, already logged in as a Super User. Everything runs in your
@@ -16,14 +16,14 @@ sent to a server.
 
 ## Demos
 
-- **Patch Tester:** <https://joomla-projects.github.io/joomla-playground/?blueprint=patchtester>. Joomla with the
+- **Patch Tester:** <https://playground.joomla.org/?blueprint=patchtester>. Joomla with the
   [Patch Tester](https://github.com/joomla-extensions/patchtester) installed. Click **Fetch Data** to get the open
   pull requests of Joomla from GitHub, then **Apply Patch** to test one. Without a GitHub token, GitHub allows 60
   requests an hour; one Fetch Data uses about four. Click **GitHub token…** in the toolbar and enter one: the
   browser remembers it and gives it to the Patch Tester of every new playground. Use a fine-grained token with
   access to public repositories only (read-only) and no permissions, because the pages of the playground can read
   it, including the pull requests you test. Never put a token in a blueprint: anyone with the link can read it.
-- **Test a pull request of Joomla:** <https://joomla-projects.github.io/joomla-playground/?pr=48831>. Joomla with
+- **Test a pull request of Joomla:** <https://playground.joomla.org/?pr=48831>. Joomla with
   the Patch Tester, and in the toolbar a link to pull request 48831 and an **Apply patch** button. The site opens
   without the patch; the button applies it and shows the same page again, now with the changes. **Revert patch**
   takes them out again, so you can switch between before and after. Add `&url=` with the page the pull request
@@ -31,7 +31,7 @@ sent to a server.
   nightly build of the pull request's branch (6.3-dev, 6.2-dev or 5.4-dev): the branch as it is now, not its last
   release. It says when it does not have that branch. The Patch Tester does not build changes to JavaScript, CSS
   or Vue (in `media_source`), so with it only PHP, template, language and XML changes show.
-- **Test a pull request that needs a build:** <https://joomla-projects.github.io/joomla-playground/?pr=48901>.
+- **Test a pull request that needs a build:** <https://playground.joomla.org/?pr=48901>.
   For a pull request with the label *NPM Resource Changed* or *Composer Dependency Changed*, the playground uses
   the build of Joomla's CI instead of the Patch Tester: the package behind the pull request's **Download** check.
   The button **Apply build** lays it over the site: only the files that differ from the nightly build, with the
@@ -42,13 +42,13 @@ sent to a server.
   from artifacts.joomla.org, which needs the playground's CORS proxy; the playground reads only the files that
   differ (a few MB of the 35 MB package). A pull request that is behind its branch also takes the files it replaces
   back to before the newer commits of the branch: the status says so.
-- **Multilingual site:** <https://joomla-projects.github.io/joomla-playground/?blueprint=heritage-demo>. A site in
+- **Multilingual site:** <https://playground.joomla.org/?blueprint=heritage-demo>. A site in
   English, Dutch, German, French and Spanish, with content about UNESCO World Heritage sites from the
   [demonstration data](https://github.com/ceford/cefjdemos-plg-demodata) of Clifford E Ford. It starts in a few
   seconds, from a prebuilt copy of
   the site. Add `&fresh=1` to watch the blueprint build it in your browser instead: that takes about 45 seconds,
   plus a minute for the Smart Search index while you can already look around.
-- **Weblinks:** <https://joomla-projects.github.io/joomla-playground/?blueprint=weblinks>. Joomla with
+- **Weblinks:** <https://playground.joomla.org/?blueprint=weblinks>. Joomla with
   [Weblinks](https://github.com/joomla-extensions/weblinks) installed, the component for a directory of links that
   used to be part of Joomla. It opens on its list in the administrator.
 - **Guided tours of the User Guide:** tutorials of the [Joomla User Guide](https://guide.joomla.org/tutorials) as
@@ -56,9 +56,9 @@ sent to a server.
   shows the way to each page through the menu, and waits for you to do each step. All 34 tutorials of chapters 2 to 12,
   in English, German, Spanish, French, Italian, Dutch, Portuguese and Brazilian Portuguese, are in the
   [list of tours](web/public/blueprints/tours/README.md). For example:
-  - *Create an Article and a Menu Item:* [English](https://joomla-projects.github.io/joomla-playground/?blueprint-url=blueprints/tours/en/create-article-and-menu-item.json), [Deutsch](https://joomla-projects.github.io/joomla-playground/?blueprint-url=blueprints/tours/de/create-article-and-menu-item.json), [Español](https://joomla-projects.github.io/joomla-playground/?blueprint-url=blueprints/tours/es/create-article-and-menu-item.json), [Français](https://joomla-projects.github.io/joomla-playground/?blueprint-url=blueprints/tours/fr/create-article-and-menu-item.json), [Italiano](https://joomla-projects.github.io/joomla-playground/?blueprint-url=blueprints/tours/it/create-article-and-menu-item.json), [Nederlands](https://joomla-projects.github.io/joomla-playground/?blueprint-url=blueprints/tours/nl/create-article-and-menu-item.json), [Português](https://joomla-projects.github.io/joomla-playground/?blueprint-url=blueprints/tours/pt/create-article-and-menu-item.json), [Português do Brasil](https://joomla-projects.github.io/joomla-playground/?blueprint-url=blueprints/tours/pt-br/create-article-and-menu-item.json).
+  - *Create an Article and a Menu Item:* [English](https://playground.joomla.org/?blueprint-url=blueprints/tours/en/create-article-and-menu-item.json), [Deutsch](https://playground.joomla.org/?blueprint-url=blueprints/tours/de/create-article-and-menu-item.json), [Español](https://playground.joomla.org/?blueprint-url=blueprints/tours/es/create-article-and-menu-item.json), [Français](https://playground.joomla.org/?blueprint-url=blueprints/tours/fr/create-article-and-menu-item.json), [Italiano](https://playground.joomla.org/?blueprint-url=blueprints/tours/it/create-article-and-menu-item.json), [Nederlands](https://playground.joomla.org/?blueprint-url=blueprints/tours/nl/create-article-and-menu-item.json), [Português](https://playground.joomla.org/?blueprint-url=blueprints/tours/pt/create-article-and-menu-item.json), [Português do Brasil](https://playground.joomla.org/?blueprint-url=blueprints/tours/pt-br/create-article-and-menu-item.json).
   - *Multilingual Site: Add a Language* (adds Spanish to a site in English and Dutch):
-    [English](https://joomla-projects.github.io/joomla-playground/?blueprint-url=blueprints/tours/en/multilingual-site-add-a-language.json).
+    [English](https://playground.joomla.org/?blueprint-url=blueprints/tours/en/multilingual-site-add-a-language.json).
 
   The blueprints are in [web/public/blueprints/tours/](web/public/blueprints/tours/), one folder per language. They
   also make three changes to the Guided Tours plugin of Joomla: the tour does not start again inside dialogs such as
