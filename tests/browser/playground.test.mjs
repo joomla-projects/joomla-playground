@@ -951,6 +951,13 @@ async function siteEvaluate(target, fn, siteUrl) {
   const frame = await (await target.waitForSelector('#joomla')).contentFrame();
 
   for (let attempt = 1; ; attempt++) {
+    // The page shows the site in the frame after window.joomlaPlayground is set: until then it is about:blank,
+    // whose requests the service worker does not handle.
+    await target.waitForFunction(
+      (siteUrl) => document.querySelector('#joomla').contentWindow.location.href.startsWith(siteUrl),
+      siteUrl,
+      { timeout: 60000 }
+    );
     await frame.waitForLoadState('load');
 
     try {
