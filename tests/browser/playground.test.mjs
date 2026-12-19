@@ -1,6 +1,7 @@
-// Browser tests of the Joomla Playground: the production build (web/dist) in headless Chrome.
+// Browser tests of the Joomla Playground: the production build (web/dist) in headless Chrome, or in Firefox.
 //
-// Needs: npm run bundle && npm run web:build, and Google Chrome (or CHROME_PATH).
+// Needs: npm run bundle && npm run web:build, and Google Chrome (or CHROME_PATH); for Firefox
+// PLAYGROUND_TEST_BROWSER=firefox and Playwright's Firefox (npx playwright-core install firefox).
 // Run:   npm run test:browser (node --test with the file named: Node 22+ does not take a folder)
 
 import { after, before, describe, test } from 'node:test';
@@ -10,7 +11,7 @@ import { createHash } from 'node:crypto';
 import { existsSync, mkdirSync, readFileSync, rmSync, statSync, writeFileSync } from 'node:fs';
 import { createServer } from 'node:net';
 import { fileURLToPath } from 'node:url';
-import { chromium } from 'playwright-core';
+import { chromium, firefox } from 'playwright-core';
 
 const root = fileURLToPath(new URL('../..', import.meta.url));
 // A free port unless PLAYGROUND_TEST_PORT says otherwise: a fixed port could reach the server of another checkout.
@@ -44,9 +45,10 @@ describe('Joomla Playground in the browser', () => {
     });
     await waitForServer(appUrl);
 
-    browser = await chromium.launch(
-      process.env.CHROME_PATH ? { executablePath: process.env.CHROME_PATH } : { channel: 'chrome' }
-    );
+    // PLAYGROUND_TEST_BROWSER=firefox runs the tests in Playwright's Firefox (npx playwright-core install firefox).
+    browser = process.env.PLAYGROUND_TEST_BROWSER === 'firefox'
+      ? await firefox.launch()
+      : await chromium.launch(process.env.CHROME_PATH ? { executablePath: process.env.CHROME_PATH } : { channel: 'chrome' });
     // One browser context for all tabs: they share the service worker, storage (OPFS) and locks.
     page = await (await browser.newContext()).newPage();
     page.on('pageerror', (error) => console.log('[pageerror]', error.message));
@@ -581,7 +583,7 @@ describe('Blueprints', () => {
 
     assert.equal(result.blueprintError, null);
 
-    const html = await tab.evaluate(async (siteUrl) => (await fetch(`${siteUrl}/administrator/index.php`)).text(), result.siteUrl);
+    const html = await siteEvaluate(tab, async (siteUrl) => (await fetch(`${siteUrl}/administrator/index.php`)).text(), result.siteUrl);
 
     assert.match(html, /<html[^>]* lang="nl-nl"/, 'The administrator is in Dutch');
     await tab.close();
@@ -597,7 +599,7 @@ describe('Blueprints', () => {
     console.log('heritage demo timings (ms):', JSON.stringify(result.timings));
     assert.equal(result.blueprintError, null);
 
-    const pages = await tab.evaluate(async (siteUrl) => {
+    const pages = await siteEvaluate(tab, async (siteUrl) => {
       const found = {};
 
       for (const code of ['en', 'nl', 'de', 'fr', 'es']) {
@@ -624,7 +626,8 @@ describe('Blueprints', () => {
     await tab.waitForFunction(() => !document.querySelector('#status').textContent.includes('·'), null, { timeout: 300000 });
     assert.doesNotMatch(await tab.locator('#status').textContent(), /error|failed/i);
 
-    const found = await tab.evaluate(
+    const found = await siteEvaluate(
+      tab,
       async (siteUrl) => (await (await fetch(`${siteUrl}/index.php/en/?option=com_finder&view=search&q=Frogs`)).text()).includes('November: Frogs'),
       result.siteUrl
     );
@@ -656,7 +659,7 @@ describe('Blueprints', () => {
       assert.match(await tab.locator('#status').textContent(), /prebuilt demo/);
       assert.ok(result.timings.ready < 30000, `Ready in ${result.timings.ready} ms`);
 
-      const page = await tab.evaluate(async (siteUrl) => {
+      const page = await siteEvaluate(tab, async (siteUrl) => {
         const html = await (await fetch(`${siteUrl}/index.php/fr/`)).text();
         const search = await (await fetch(`${siteUrl}/index.php/en/?option=com_finder&view=search&q=Frogs`)).text();
         const administrator = await (await fetch(`${siteUrl}/administrator/index.php`)).text();
@@ -673,7 +676,7 @@ describe('Blueprints', () => {
       assert.deepEqual(page, { lang: 'fr-fr', items: true, search: true, adminMenu: true });
 
       // A media file of an installed extension, which the static bundle does not have: from the site's own files.
-      const script = await tab.evaluate(async (siteUrl) => {
+      const script = await siteEvaluate(tab, async (siteUrl) => {
         const response = await fetch(`${siteUrl}/media/mod_demodata/js/demodata-process.js`);
 
         return { status: response.status, type: response.headers.get('content-type'), demodata: (await response.text()).includes('demodataAjax') };
@@ -937,6 +940,35 @@ async function siteShows(target, current, text, timeout = 60000) {
   await frame.goto(`${current.siteUrl}/index.php?option=com_content&view=category&id=2`, { timeout: 120000 });
 
   return frame.waitForSelector(`text=${text}`, { timeout }).then(() => true, () => false);
+}
+
+/**
+ * Runs a function in the Joomla frame of a tab, with the site URL: its fetch() goes through the service worker. In a
+ * tab opened by the tests, Playwright's Firefox does not let the service worker handle the playground page's own
+ * requests (the installed Firefox does), but it does handle those of the frame, which it served.
+ */
+async function siteEvaluate(target, fn, siteUrl) {
+  const frame = await (await target.waitForSelector('#joomla')).contentFrame();
+
+  for (let attempt = 1; ; attempt++) {
+    // The page shows the site in the frame after window.joomlaPlayground is set: until then it is about:blank,
+    // whose requests the service worker does not handle.
+    await target.waitForFunction(
+      (siteUrl) => document.querySelector('#joomla').contentWindow.location.href.startsWith(siteUrl),
+      siteUrl,
+      { timeout: 60000 }
+    );
+    await frame.waitForLoadState('load');
+
+    try {
+      return await frame.evaluate(fn, siteUrl);
+    } catch (error) {
+      // Joomla's own scripts may navigate the frame meanwhile.
+      if (attempt === 3 || !/context was destroyed|navigat/i.test(error.message)) {
+        throw error;
+      }
+    }
+  }
 }
 
 async function joomlaFrame() {

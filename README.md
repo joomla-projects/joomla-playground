@@ -111,7 +111,7 @@ On the right:
 - A saved site can be open in one tab at a time.
 
 **Good to know**
-- Use a recent Chrome, Edge or other Chromium browser; Firefox and Safari are not tested yet.
+- Use a recent browser.
 - **Languages:** System > Install Languages works. The playground has the accredited language packs on board, so
   installing one takes a few seconds. `?language=nl-NL` starts a playground in that language (see below).
 - The site reaches the internet through your browser, so only servers that allow requests from other websites
