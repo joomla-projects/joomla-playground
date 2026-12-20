@@ -921,6 +921,10 @@ async function pullRequestPackage({ pullRequest, folder = null, apply = null }) 
  * After files of a pull request's package were laid over the site or taken off: Joomla rebuilds its caches (its
  * namespace map, for one), the browser loads the changed scripts and styles again (a new media version), the
  * playground's CA stays in Joomla's CA bundle, and the service worker learns which media files changed.
+ *
+ * The media version needs no call of its own: Joomla keeps it in the file cache (group _media_version), which is
+ * emptied here, so the next request generates a new one. Version::refreshMediaVersion() can't be used here anyway:
+ * it needs a running application (Factory::getApplication()), and this script only loads the framework.
  */
 async function afterPackageChange() {
   await serialized(() =>
@@ -936,8 +940,6 @@ async function afterPackageChange() {
               }
           }
       }
-      ${joomlaPhp(DOCUMENT_ROOT)}
-      (new \\Joomla\\CMS\\Version())->refreshMediaVersion();
     `)
   );
 
