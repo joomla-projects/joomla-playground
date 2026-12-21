@@ -12,6 +12,7 @@ hold a link with the whole blueprint in it, which works without that site.
 |---|---|---|
 | English | [Create an Article and a Menu Item](https://playground.joomla.org/?blueprint-url=blueprints/tours/en/create-article-and-menu-item.json) | 16 |
 | Deutsch | [Einen Beitrag und einen Menüeintrag erstellen](https://playground.joomla.org/?blueprint-url=blueprints/tours/de/create-article-and-menu-item.json) | 16 |
+| Ελληνικά | [Δημιουργία Άρθρου και Στοιχείου Μενού](https://playground.joomla.org/?blueprint-url=blueprints/tours/el/create-article-and-menu-item.json) | 16 |
 | Español | [Crear un artículo y un elemento de menú](https://playground.joomla.org/?blueprint-url=blueprints/tours/es/create-article-and-menu-item.json) | 16 |
 | Français | [Créer un article et un lien de menu](https://playground.joomla.org/?blueprint-url=blueprints/tours/fr/create-article-and-menu-item.json) | 16 |
 | Italiano | [Creare un articolo e una voce di menu](https://playground.joomla.org/?blueprint-url=blueprints/tours/it/create-article-and-menu-item.json) | 16 |
@@ -28,6 +29,7 @@ hold a link with the whole blueprint in it, which works without that site.
 |---|---|---|
 | English | [Create a Category and Sub-Categories](https://playground.joomla.org/?blueprint-url=blueprints/tours/en/category.json) | 29 |
 | Deutsch | [Eine Kategorie und Unterkategorien erstellen](https://playground.joomla.org/?blueprint-url=blueprints/tours/de/category.json) | 29 |
+| Ελληνικά | [Δημιουργία Κατηγορίας και Υποκατηγοριών](https://playground.joomla.org/?blueprint-url=blueprints/tours/el/category.json) | 29 |
 | Español | [Crear una categoría y subcategorías](https://playground.joomla.org/?blueprint-url=blueprints/tours/es/category.json) | 29 |
 | Français | [Créer une catégorie et des sous-catégories](https://playground.joomla.org/?blueprint-url=blueprints/tours/fr/category.json) | 29 |
 | Italiano | [Creare una categoria e delle sotto-categorie](https://playground.joomla.org/?blueprint-url=blueprints/tours/it/category.json) | 29 |
@@ -44,6 +46,7 @@ hold a link with the whole blueprint in it, which works without that site.
 |---|---|---|
 | English | [Menu Items for a Category of Articles](https://playground.joomla.org/?blueprint-url=blueprints/tours/en/category-menu-item.json) | 14 |
 | Deutsch | [Menüeinträge für eine Kategorie von Beiträgen](https://playground.joomla.org/?blueprint-url=blueprints/tours/de/category-menu-item.json) | 14 |
+| Ελληνικά | [Στοιχεία Μενού για μια Κατηγορία Άρθρων](https://playground.joomla.org/?blueprint-url=blueprints/tours/el/category-menu-item.json) | 14 |
 | Español | [Elementos del menú para una categoría de artículos](https://playground.joomla.org/?blueprint-url=blueprints/tours/es/category-menu-item.json) | 14 |
 | Français | [Liens de menu pour une catégorie d'articles](https://playground.joomla.org/?blueprint-url=blueprints/tours/fr/category-menu-item.json) | 14 |
 | Italiano | [Voci di menu per una categoria di articoli](https://playground.joomla.org/?blueprint-url=blueprints/tours/it/category-menu-item.json) | 14 |
@@ -60,6 +63,7 @@ hold a link with the whole blueprint in it, which works without that site.
 |---|---|---|
 | English | [Feature Articles on the Home Page](https://playground.joomla.org/?blueprint-url=blueprints/tours/en/featured-articles.json) | 11 |
 | Deutsch | [Beiträge auf der Startseite hervorheben](https://playground.joomla.org/?blueprint-url=blueprints/tours/de/featured-articles.json) | 11 |
+| Ελληνικά | [Προτεινόμενα Άρθρα στην Αρχική Σελίδα](https://playground.joomla.org/?blueprint-url=blueprints/tours/el/featured-articles.json) | 11 |
 | Español | [Destacar artículos en la página de inicio](https://playground.joomla.org/?blueprint-url=blueprints/tours/es/featured-articles.json) | 11 |
 | Français | [Épingler des articles sur la page d'accueil](https://playground.joomla.org/?blueprint-url=blueprints/tours/fr/featured-articles.json) | 11 |
 | Italiano | [Mettere in evidenza articoli nella homepage](https://playground.joomla.org/?blueprint-url=blueprints/tours/it/featured-articles.json) | 11 |
@@ -76,6 +80,7 @@ hold a link with the whole blueprint in it, which works without that site.
 |---|---|---|
 | English | [Save to Menu](https://playground.joomla.org/?blueprint-url=blueprints/tours/en/save-to-menu.json) | 20 |
 | Deutsch | [Im Menü speichern](https://playground.joomla.org/?blueprint-url=blueprints/tours/de/save-to-menu.json) | 20 |
+| Ελληνικά | [Αποθήκευση στο Μενού](https://playground.joomla.org/?blueprint-url=blueprints/tours/el/save-to-menu.json) | 20 |
 | Español | [Guardar en el menú](https://playground.joomla.org/?blueprint-url=blueprints/tours/es/save-to-menu.json) | 20 |
 | Français | [Enregistrer dans le menu](https://playground.joomla.org/?blueprint-url=blueprints/tours/fr/save-to-menu.json) | 20 |
 | Italiano | [Salva nel menu](https://playground.joomla.org/?blueprint-url=blueprints/tours/it/save-to-menu.json) | 20 |
@@ -92,6 +97,7 @@ hold a link with the whole blueprint in it, which works without that site.
 |---|---|---|
 | English | [Bold, Italic and More](https://playground.joomla.org/?blueprint-url=blueprints/tours/en/bold-italic-and-more.json) | 12 |
 | Deutsch | [Fett, Kursiv und mehr](https://playground.joomla.org/?blueprint-url=blueprints/tours/de/bold-italic-and-more.json) | 12 |
+| Ελληνικά | [Έντονα, Πλάγια και Περισσότερα](https://playground.joomla.org/?blueprint-url=blueprints/tours/el/bold-italic-and-more.json) | 12 |
 | Español | [Negrita, cursiva y más](https://playground.joomla.org/?blueprint-url=blueprints/tours/es/bold-italic-and-more.json) | 12 |
 | Français | [Gras, italique et plus](https://playground.joomla.org/?blueprint-url=blueprints/tours/fr/bold-italic-and-more.json) | 12 |
 | Italiano | [Grassetto, corsivo e altro](https://playground.joomla.org/?blueprint-url=blueprints/tours/it/bold-italic-and-more.json) | 12 |
@@ -108,6 +114,7 @@ hold a link with the whole blueprint in it, which works without that site.
 |---|---|---|
 | English | [Headings](https://playground.joomla.org/?blueprint-url=blueprints/tours/en/headings.json) | 14 |
 | Deutsch | [Überschriften](https://playground.joomla.org/?blueprint-url=blueprints/tours/de/headings.json) | 14 |
+| Ελληνικά | [Κεφαλίδες](https://playground.joomla.org/?blueprint-url=blueprints/tours/el/headings.json) | 14 |
 | Español | [Encabezados](https://playground.joomla.org/?blueprint-url=blueprints/tours/es/headings.json) | 14 |
 | Français | [Titres](https://playground.joomla.org/?blueprint-url=blueprints/tours/fr/headings.json) | 14 |
 | Italiano | [Intestazioni](https://playground.joomla.org/?blueprint-url=blueprints/tours/it/headings.json) | 14 |
@@ -124,6 +131,7 @@ hold a link with the whole blueprint in it, which works without that site.
 |---|---|---|
 | English | [Lists](https://playground.joomla.org/?blueprint-url=blueprints/tours/en/lists.json) | 12 |
 | Deutsch | [Listen](https://playground.joomla.org/?blueprint-url=blueprints/tours/de/lists.json) | 12 |
+| Ελληνικά | [Λίστες](https://playground.joomla.org/?blueprint-url=blueprints/tours/el/lists.json) | 12 |
 | Español | [Listas](https://playground.joomla.org/?blueprint-url=blueprints/tours/es/lists.json) | 12 |
 | Français | [Listes](https://playground.joomla.org/?blueprint-url=blueprints/tours/fr/lists.json) | 12 |
 | Italiano | [Liste](https://playground.joomla.org/?blueprint-url=blueprints/tours/it/lists.json) | 12 |
@@ -140,6 +148,7 @@ hold a link with the whole blueprint in it, which works without that site.
 |---|---|---|
 | English | [Links](https://playground.joomla.org/?blueprint-url=blueprints/tours/en/links.json) | 12 |
 | Deutsch | [Links](https://playground.joomla.org/?blueprint-url=blueprints/tours/de/links.json) | 12 |
+| Ελληνικά | [Σύνδεσμοι](https://playground.joomla.org/?blueprint-url=blueprints/tours/el/links.json) | 12 |
 | Español | [Enlaces](https://playground.joomla.org/?blueprint-url=blueprints/tours/es/links.json) | 12 |
 | Français | [Liens](https://playground.joomla.org/?blueprint-url=blueprints/tours/fr/links.json) | 12 |
 | Italiano | [Link](https://playground.joomla.org/?blueprint-url=blueprints/tours/it/links.json) | 12 |
@@ -156,6 +165,7 @@ hold a link with the whole blueprint in it, which works without that site.
 |---|---|---|
 | English | [Tables](https://playground.joomla.org/?blueprint-url=blueprints/tours/en/tables.json) | 14 |
 | Deutsch | [Tabellen](https://playground.joomla.org/?blueprint-url=blueprints/tours/de/tables.json) | 14 |
+| Ελληνικά | [Πίνακες](https://playground.joomla.org/?blueprint-url=blueprints/tours/el/tables.json) | 14 |
 | Español | [Tablas](https://playground.joomla.org/?blueprint-url=blueprints/tours/es/tables.json) | 14 |
 | Français | [Tableaux](https://playground.joomla.org/?blueprint-url=blueprints/tours/fr/tables.json) | 14 |
 | Italiano | [Tabelle](https://playground.joomla.org/?blueprint-url=blueprints/tours/it/tables.json) | 14 |
@@ -172,6 +182,7 @@ hold a link with the whole blueprint in it, which works without that site.
 |---|---|---|
 | English | [Embed Images in Article Text](https://playground.joomla.org/?blueprint-url=blueprints/tours/en/embedding-images-in-article-text.json) | 21 |
 | Deutsch | [Bilder in Beitragstext einbetten](https://playground.joomla.org/?blueprint-url=blueprints/tours/de/embedding-images-in-article-text.json) | 21 |
+| Ελληνικά | [Ενσωμάτωση Εικόνων στο Κείμενο Άρθρου](https://playground.joomla.org/?blueprint-url=blueprints/tours/el/embedding-images-in-article-text.json) | 21 |
 | Español | [Insertar imágenes en el texto de un artículo](https://playground.joomla.org/?blueprint-url=blueprints/tours/es/embedding-images-in-article-text.json) | 21 |
 | Français | [Intégrer des images dans le texte d'un article](https://playground.joomla.org/?blueprint-url=blueprints/tours/fr/embedding-images-in-article-text.json) | 21 |
 | Italiano | [Incorporare immagini nel testo degli articoli](https://playground.joomla.org/?blueprint-url=blueprints/tours/it/embedding-images-in-article-text.json) | 21 |
@@ -188,6 +199,7 @@ hold a link with the whole blueprint in it, which works without that site.
 |---|---|---|
 | English | [Manage Media](https://playground.joomla.org/?blueprint-url=blueprints/tours/en/managing-media.json) | 14 |
 | Deutsch | [Medien verwalten](https://playground.joomla.org/?blueprint-url=blueprints/tours/de/managing-media.json) | 14 |
+| Ελληνικά | [Διαχείριση Πολυμέσων](https://playground.joomla.org/?blueprint-url=blueprints/tours/el/managing-media.json) | 14 |
 | Español | [Gestionar archivos multimedia](https://playground.joomla.org/?blueprint-url=blueprints/tours/es/managing-media.json) | 14 |
 | Français | [Gérer les médias](https://playground.joomla.org/?blueprint-url=blueprints/tours/fr/managing-media.json) | 14 |
 | Italiano | [Gestire i media](https://playground.joomla.org/?blueprint-url=blueprints/tours/it/managing-media.json) | 14 |
@@ -204,6 +216,7 @@ hold a link with the whole blueprint in it, which works without that site.
 |---|---|---|
 | English | [Intro and Full Article Images](https://playground.joomla.org/?blueprint-url=blueprints/tours/en/intro-image-full-article-image.json) | 38 |
 | Deutsch | [Einleitungs- und Beitragsbilder](https://playground.joomla.org/?blueprint-url=blueprints/tours/de/intro-image-full-article-image.json) | 38 |
+| Ελληνικά | [Εισαγωγική Εικόνα και Εικόνα πλήρους άρθρου](https://playground.joomla.org/?blueprint-url=blueprints/tours/el/intro-image-full-article-image.json) | 38 |
 | Español | [Imágenes de introducción y del artículo completo](https://playground.joomla.org/?blueprint-url=blueprints/tours/es/intro-image-full-article-image.json) | 38 |
 | Français | [Images d'introduction et d'article complet](https://playground.joomla.org/?blueprint-url=blueprints/tours/fr/intro-image-full-article-image.json) | 38 |
 | Italiano | [Immagini introduttive e dell'articolo completo](https://playground.joomla.org/?blueprint-url=blueprints/tours/it/intro-image-full-article-image.json) | 38 |
@@ -220,6 +233,7 @@ hold a link with the whole blueprint in it, which works without that site.
 |---|---|---|
 | English | [Filter the Articles List](https://playground.joomla.org/?blueprint-url=blueprints/tours/en/filter-articles.json) | 22 |
 | Deutsch | [Die Beitragsliste filtern](https://playground.joomla.org/?blueprint-url=blueprints/tours/de/filter-articles.json) | 22 |
+| Ελληνικά | [Φίλτρο Άρθρων](https://playground.joomla.org/?blueprint-url=blueprints/tours/el/filter-articles.json) | 22 |
 | Español | [Filtrar la lista de artículos](https://playground.joomla.org/?blueprint-url=blueprints/tours/es/filter-articles.json) | 22 |
 | Français | [Filtrer la liste des articles](https://playground.joomla.org/?blueprint-url=blueprints/tours/fr/filter-articles.json) | 22 |
 | Italiano | [Filtrare l'elenco degli articoli](https://playground.joomla.org/?blueprint-url=blueprints/tours/it/filter-articles.json) | 22 |
@@ -236,6 +250,7 @@ hold a link with the whole blueprint in it, which works without that site.
 |---|---|---|
 | English | [Delete Articles](https://playground.joomla.org/?blueprint-url=blueprints/tours/en/delete-articles.json) | 22 |
 | Deutsch | [Beiträge löschen](https://playground.joomla.org/?blueprint-url=blueprints/tours/de/delete-articles.json) | 22 |
+| Ελληνικά | [Διαγραφή Άρθρων](https://playground.joomla.org/?blueprint-url=blueprints/tours/el/delete-articles.json) | 22 |
 | Español | [Borrar artículos](https://playground.joomla.org/?blueprint-url=blueprints/tours/es/delete-articles.json) | 22 |
 | Français | [Supprimer des articles](https://playground.joomla.org/?blueprint-url=blueprints/tours/fr/delete-articles.json) | 22 |
 | Italiano | [Eliminare articoli](https://playground.joomla.org/?blueprint-url=blueprints/tours/it/delete-articles.json) | 22 |
@@ -252,6 +267,7 @@ hold a link with the whole blueprint in it, which works without that site.
 |---|---|---|
 | English | [Archive Articles](https://playground.joomla.org/?blueprint-url=blueprints/tours/en/archive-articles.json) | 35 |
 | Deutsch | [Beiträge archivieren](https://playground.joomla.org/?blueprint-url=blueprints/tours/de/archive-articles.json) | 35 |
+| Ελληνικά | [Αρχειοθέτηση Άρθρων](https://playground.joomla.org/?blueprint-url=blueprints/tours/el/archive-articles.json) | 35 |
 | Español | [Archivar artículos](https://playground.joomla.org/?blueprint-url=blueprints/tours/es/archive-articles.json) | 35 |
 | Français | [Archiver des articles](https://playground.joomla.org/?blueprint-url=blueprints/tours/fr/archive-articles.json) | 35 |
 | Italiano | [Archiviare articoli](https://playground.joomla.org/?blueprint-url=blueprints/tours/it/archive-articles.json) | 35 |
@@ -268,6 +284,7 @@ hold a link with the whole blueprint in it, which works without that site.
 |---|---|---|
 | English | [Pagination](https://playground.joomla.org/?blueprint-url=blueprints/tours/en/pagination.json) | 7 |
 | Deutsch | [Seitennummerierung](https://playground.joomla.org/?blueprint-url=blueprints/tours/de/pagination.json) | 7 |
+| Ελληνικά | [Αρίθμηση σελίδων](https://playground.joomla.org/?blueprint-url=blueprints/tours/el/pagination.json) | 7 |
 | Español | [Paginación](https://playground.joomla.org/?blueprint-url=blueprints/tours/es/pagination.json) | 7 |
 | Français | [Pagination](https://playground.joomla.org/?blueprint-url=blueprints/tours/fr/pagination.json) | 7 |
 | Italiano | [Paginazione](https://playground.joomla.org/?blueprint-url=blueprints/tours/it/pagination.json) | 7 |
@@ -284,6 +301,7 @@ hold a link with the whole blueprint in it, which works without that site.
 |---|---|---|
 | English | [Read More](https://playground.joomla.org/?blueprint-url=blueprints/tours/en/read-more.json) | 6 |
 | Deutsch | [Weiterlesen](https://playground.joomla.org/?blueprint-url=blueprints/tours/de/read-more.json) | 6 |
+| Ελληνικά | [Περισσότερα](https://playground.joomla.org/?blueprint-url=blueprints/tours/el/read-more.json) | 6 |
 | Español | [Leer más](https://playground.joomla.org/?blueprint-url=blueprints/tours/es/read-more.json) | 6 |
 | Français | [Lire la suite](https://playground.joomla.org/?blueprint-url=blueprints/tours/fr/read-more.json) | 6 |
 | Italiano | [Leggi tutto](https://playground.joomla.org/?blueprint-url=blueprints/tours/it/read-more.json) | 6 |
@@ -300,6 +318,7 @@ hold a link with the whole blueprint in it, which works without that site.
 |---|---|---|
 | English | [Publishing Articles and Categories](https://playground.joomla.org/?blueprint-url=blueprints/tours/en/publishing-articles-and-categories.json) | 18 |
 | Deutsch | [Beiträge und Kategorien veröffentlichen](https://playground.joomla.org/?blueprint-url=blueprints/tours/de/publishing-articles-and-categories.json) | 18 |
+| Ελληνικά | [Δημοσίευση Άρθρων και Κατηγοριών](https://playground.joomla.org/?blueprint-url=blueprints/tours/el/publishing-articles-and-categories.json) | 18 |
 | Español | [Publicación de artículos y categorías](https://playground.joomla.org/?blueprint-url=blueprints/tours/es/publishing-articles-and-categories.json) | 18 |
 | Français | [Publication d'articles et de catégories](https://playground.joomla.org/?blueprint-url=blueprints/tours/fr/publishing-articles-and-categories.json) | 18 |
 | Italiano | [Pubblicazione di articoli e categorie](https://playground.joomla.org/?blueprint-url=blueprints/tours/it/publishing-articles-and-categories.json) | 18 |
@@ -316,6 +335,7 @@ hold a link with the whole blueprint in it, which works without that site.
 |---|---|---|
 | English | [Publishing Menu Items](https://playground.joomla.org/?blueprint-url=blueprints/tours/en/publishing-menu-items.json) | 20 |
 | Deutsch | [Menüeinträge veröffentlichen](https://playground.joomla.org/?blueprint-url=blueprints/tours/de/publishing-menu-items.json) | 20 |
+| Ελληνικά | [Δημοσίευση Στοιχείων Μενού](https://playground.joomla.org/?blueprint-url=blueprints/tours/el/publishing-menu-items.json) | 20 |
 | Español | [Publicación de elementos del menú](https://playground.joomla.org/?blueprint-url=blueprints/tours/es/publishing-menu-items.json) | 20 |
 | Français | [Publier des liens de menu](https://playground.joomla.org/?blueprint-url=blueprints/tours/fr/publishing-menu-items.json) | 20 |
 | Italiano | [Pubblicazione delle voci di menu](https://playground.joomla.org/?blueprint-url=blueprints/tours/it/publishing-menu-items.json) | 20 |
@@ -332,6 +352,7 @@ hold a link with the whole blueprint in it, which works without that site.
 |---|---|---|
 | English | [Timed Publishing](https://playground.joomla.org/?blueprint-url=blueprints/tours/en/timed-publishing.json) | 14 |
 | Deutsch | [Zeitgesteuerte Veröffentlichung](https://playground.joomla.org/?blueprint-url=blueprints/tours/de/timed-publishing.json) | 14 |
+| Ελληνικά | [Χρονοπρογραμματισμένη Δημοσίευση](https://playground.joomla.org/?blueprint-url=blueprints/tours/el/timed-publishing.json) | 14 |
 | Español | [Publicación programada](https://playground.joomla.org/?blueprint-url=blueprints/tours/es/timed-publishing.json) | 14 |
 | Français | [Publication programmée](https://playground.joomla.org/?blueprint-url=blueprints/tours/fr/timed-publishing.json) | 14 |
 | Italiano | [Pubblicazione a tempo](https://playground.joomla.org/?blueprint-url=blueprints/tours/it/timed-publishing.json) | 14 |
@@ -348,6 +369,7 @@ hold a link with the whole blueprint in it, which works without that site.
 |---|---|---|
 | English | [Restrict Access to Articles](https://playground.joomla.org/?blueprint-url=blueprints/tours/en/view-access-restrictions.json) | 13 |
 | Deutsch | [Zugriff auf Beiträge einschränken](https://playground.joomla.org/?blueprint-url=blueprints/tours/de/view-access-restrictions.json) | 13 |
+| Ελληνικά | [Περιορισμός Πρόσβασης σε Άρθρα](https://playground.joomla.org/?blueprint-url=blueprints/tours/el/view-access-restrictions.json) | 13 |
 | Español | [Restringir el acceso a los artículos](https://playground.joomla.org/?blueprint-url=blueprints/tours/es/view-access-restrictions.json) | 13 |
 | Français | [Restreindre l'accès aux articles](https://playground.joomla.org/?blueprint-url=blueprints/tours/fr/view-access-restrictions.json) | 13 |
 | Italiano | [Limitare l'accesso agli articoli](https://playground.joomla.org/?blueprint-url=blueprints/tours/it/view-access-restrictions.json) | 13 |
@@ -364,6 +386,7 @@ hold a link with the whole blueprint in it, which works without that site.
 |---|---|---|
 | English | [Locking an Article](https://playground.joomla.org/?blueprint-url=blueprints/tours/en/locking-an-article.json) | 7 |
 | Deutsch | [Einen Beitrag sperren](https://playground.joomla.org/?blueprint-url=blueprints/tours/de/locking-an-article.json) | 7 |
+| Ελληνικά | [Κλείδωμα Άρθρου](https://playground.joomla.org/?blueprint-url=blueprints/tours/el/locking-an-article.json) | 7 |
 | Español | [Bloqueo de un artículo](https://playground.joomla.org/?blueprint-url=blueprints/tours/es/locking-an-article.json) | 7 |
 | Français | [Verrouiller un article](https://playground.joomla.org/?blueprint-url=blueprints/tours/fr/locking-an-article.json) | 7 |
 | Italiano | [Bloccare un articolo](https://playground.joomla.org/?blueprint-url=blueprints/tours/it/locking-an-article.json) | 7 |
@@ -380,6 +403,7 @@ hold a link with the whole blueprint in it, which works without that site.
 |---|---|---|
 | English | [Edit Permissions for Articles](https://playground.joomla.org/?blueprint-url=blueprints/tours/en/article-permissions.json) | 27 |
 | Deutsch | [Bearbeitungsrechte für Beiträge](https://playground.joomla.org/?blueprint-url=blueprints/tours/de/article-permissions.json) | 27 |
+| Ελληνικά | [Δικαιώματα Επεξεργασίας Άρθρων](https://playground.joomla.org/?blueprint-url=blueprints/tours/el/article-permissions.json) | 27 |
 | Español | [Editar permisos de los artículos](https://playground.joomla.org/?blueprint-url=blueprints/tours/es/article-permissions.json) | 27 |
 | Français | [Droits de modification pour les articles](https://playground.joomla.org/?blueprint-url=blueprints/tours/fr/article-permissions.json) | 27 |
 | Italiano | [Permessi di modifica per gli articoli](https://playground.joomla.org/?blueprint-url=blueprints/tours/it/article-permissions.json) | 27 |
@@ -396,6 +420,7 @@ hold a link with the whole blueprint in it, which works without that site.
 |---|---|---|
 | English | [SEF URLs](https://playground.joomla.org/?blueprint-url=blueprints/tours/en/sef-urls.json) | 6 |
 | Deutsch | [SEF-Adressen](https://playground.joomla.org/?blueprint-url=blueprints/tours/de/sef-urls.json) | 6 |
+| Ελληνικά | [Φιλικά προς τις μηχανές αναζήτησης URL (SEF)](https://playground.joomla.org/?blueprint-url=blueprints/tours/el/sef-urls.json) | 6 |
 | Español | [URLs amigables](https://playground.joomla.org/?blueprint-url=blueprints/tours/es/sef-urls.json) | 6 |
 | Français | [URL SEF](https://playground.joomla.org/?blueprint-url=blueprints/tours/fr/sef-urls.json) | 6 |
 | Italiano | [URL SEF](https://playground.joomla.org/?blueprint-url=blueprints/tours/it/sef-urls.json) | 6 |
@@ -412,6 +437,7 @@ hold a link with the whole blueprint in it, which works without that site.
 |---|---|---|
 | English | [Different URLs for Content](https://playground.joomla.org/?blueprint-url=blueprints/tours/en/article-urls.json) | 32 |
 | Deutsch | [Unterschiedliche URLs für Inhalte](https://playground.joomla.org/?blueprint-url=blueprints/tours/de/article-urls.json) | 32 |
+| Ελληνικά | [Διαφορετικά URL για Περιεχόμενο](https://playground.joomla.org/?blueprint-url=blueprints/tours/el/article-urls.json) | 32 |
 | Español | [Diferentes URL para el contenido](https://playground.joomla.org/?blueprint-url=blueprints/tours/es/article-urls.json) | 32 |
 | Français | [URLs différentes pour un contenu](https://playground.joomla.org/?blueprint-url=blueprints/tours/fr/article-urls.json) | 32 |
 | Italiano | [Diversi URL per i contenuti](https://playground.joomla.org/?blueprint-url=blueprints/tours/it/article-urls.json) | 32 |
@@ -428,6 +454,7 @@ hold a link with the whole blueprint in it, which works without that site.
 |---|---|---|
 | English | [Custom Module](https://playground.joomla.org/?blueprint-url=blueprints/tours/en/custom-module.json) | 14 |
 | Deutsch | [Eigenes Modul](https://playground.joomla.org/?blueprint-url=blueprints/tours/de/custom-module.json) | 14 |
+| Ελληνικά | [Προσαρμοσμένο Ένθεμα](https://playground.joomla.org/?blueprint-url=blueprints/tours/el/custom-module.json) | 14 |
 | Español | [Módulo personalizado](https://playground.joomla.org/?blueprint-url=blueprints/tours/es/custom-module.json) | 14 |
 | Français | [Module personnalisé](https://playground.joomla.org/?blueprint-url=blueprints/tours/fr/custom-module.json) | 14 |
 | Italiano | [Modulo personalizzato](https://playground.joomla.org/?blueprint-url=blueprints/tours/it/custom-module.json) | 14 |
@@ -444,6 +471,7 @@ hold a link with the whole blueprint in it, which works without that site.
 |---|---|---|
 | English | [Module Display by Menu Item](https://playground.joomla.org/?blueprint-url=blueprints/tours/en/menu-item-modules.json) | 21 |
 | Deutsch | [Modulanzeige nach Menüeintrag](https://playground.joomla.org/?blueprint-url=blueprints/tours/de/menu-item-modules.json) | 21 |
+| Ελληνικά | [Προβολή Ενθέματος ανά Στοιχείο Μενού](https://playground.joomla.org/?blueprint-url=blueprints/tours/el/menu-item-modules.json) | 21 |
 | Español | [Visualización de módulos por elemento del menú](https://playground.joomla.org/?blueprint-url=blueprints/tours/es/menu-item-modules.json) | 21 |
 | Français | [Affichage des modules par lien de menu](https://playground.joomla.org/?blueprint-url=blueprints/tours/fr/menu-item-modules.json) | 21 |
 | Italiano | [Visualizzazione dei moduli per voce di menu](https://playground.joomla.org/?blueprint-url=blueprints/tours/it/menu-item-modules.json) | 21 |
@@ -460,6 +488,7 @@ hold a link with the whole blueprint in it, which works without that site.
 |---|---|---|
 | English | [Submenus](https://playground.joomla.org/?blueprint-url=blueprints/tours/en/submenus.json) | 28 |
 | Deutsch | [Untermenüs](https://playground.joomla.org/?blueprint-url=blueprints/tours/de/submenus.json) | 28 |
+| Ελληνικά | [Υπομενού](https://playground.joomla.org/?blueprint-url=blueprints/tours/el/submenus.json) | 28 |
 | Español | [Submenús](https://playground.joomla.org/?blueprint-url=blueprints/tours/es/submenus.json) | 28 |
 | Français | [Sous-menus](https://playground.joomla.org/?blueprint-url=blueprints/tours/fr/submenus.json) | 28 |
 | Italiano | [Sottomenu](https://playground.joomla.org/?blueprint-url=blueprints/tours/it/submenus.json) | 28 |
@@ -476,6 +505,7 @@ hold a link with the whole blueprint in it, which works without that site.
 |---|---|---|
 | English | [Split Menus](https://playground.joomla.org/?blueprint-url=blueprints/tours/en/split-menus.json) | 24 |
 | Deutsch | [Geteilte Menüs](https://playground.joomla.org/?blueprint-url=blueprints/tours/de/split-menus.json) | 24 |
+| Ελληνικά | [Διαχωρισμός μενού](https://playground.joomla.org/?blueprint-url=blueprints/tours/el/split-menus.json) | 24 |
 | Español | [Dividir menús](https://playground.joomla.org/?blueprint-url=blueprints/tours/es/split-menus.json) | 24 |
 | Français | [Scinder les menus](https://playground.joomla.org/?blueprint-url=blueprints/tours/fr/split-menus.json) | 24 |
 | Italiano | [Dividi menu](https://playground.joomla.org/?blueprint-url=blueprints/tours/it/split-menus.json) | 24 |
@@ -492,6 +522,7 @@ hold a link with the whole blueprint in it, which works without that site.
 |---|---|---|
 | English | [Article Display Options Hierarchy](https://playground.joomla.org/?blueprint-url=blueprints/tours/en/display-options-hierarchy-article-category-menu-item.json) | 34 |
 | Deutsch | [Hierarchie der Beitragsanzeigeoptionen](https://playground.joomla.org/?blueprint-url=blueprints/tours/de/display-options-hierarchy-article-category-menu-item.json) | 34 |
+| Ελληνικά | [Ιεραρχία Ρυθμίσεων Προβολής Άρθρων](https://playground.joomla.org/?blueprint-url=blueprints/tours/el/display-options-hierarchy-article-category-menu-item.json) | 34 |
 | Español | [Jerarquía de opciones de visualización del artículo](https://playground.joomla.org/?blueprint-url=blueprints/tours/es/display-options-hierarchy-article-category-menu-item.json) | 34 |
 | Français | [Hiérarchie des paramètres d'affichage des articles](https://playground.joomla.org/?blueprint-url=blueprints/tours/fr/display-options-hierarchy-article-category-menu-item.json) | 34 |
 | Italiano | [Gerarchia delle opzioni di visualizzazione degli articoli](https://playground.joomla.org/?blueprint-url=blueprints/tours/it/display-options-hierarchy-article-category-menu-item.json) | 34 |
@@ -508,6 +539,7 @@ hold a link with the whole blueprint in it, which works without that site.
 |---|---|---|
 | English | [Adding a New Menu](https://playground.joomla.org/?blueprint-url=blueprints/tours/en/adding-a-new-menu.json) | 27 |
 | Deutsch | [Ein neues Menü hinzufügen](https://playground.joomla.org/?blueprint-url=blueprints/tours/de/adding-a-new-menu.json) | 27 |
+| Ελληνικά | [Προσθήκη Νέου Μενού](https://playground.joomla.org/?blueprint-url=blueprints/tours/el/adding-a-new-menu.json) | 27 |
 | Español | [Agregar un nuevo menú](https://playground.joomla.org/?blueprint-url=blueprints/tours/es/adding-a-new-menu.json) | 27 |
 | Français | [Ajouter un nouveau menu](https://playground.joomla.org/?blueprint-url=blueprints/tours/fr/adding-a-new-menu.json) | 27 |
 | Italiano | [Aggiunta di un nuovo menu](https://playground.joomla.org/?blueprint-url=blueprints/tours/it/adding-a-new-menu.json) | 27 |
@@ -524,6 +556,7 @@ hold a link with the whole blueprint in it, which works without that site.
 |---|---|---|
 | English | [Content Tags](https://playground.joomla.org/?blueprint-url=blueprints/tours/en/content-tags.json) | 34 |
 | Deutsch | [Inhalts-Schlagwörter](https://playground.joomla.org/?blueprint-url=blueprints/tours/de/content-tags.json) | 34 |
+| Ελληνικά | [Ετικέτες Περιεχομένου](https://playground.joomla.org/?blueprint-url=blueprints/tours/el/content-tags.json) | 34 |
 | Español | [Etiquetas de contenido](https://playground.joomla.org/?blueprint-url=blueprints/tours/es/content-tags.json) | 34 |
 | Français | [Tags des contenus](https://playground.joomla.org/?blueprint-url=blueprints/tours/fr/content-tags.json) | 34 |
 | Italiano | [Tag dei contenuti](https://playground.joomla.org/?blueprint-url=blueprints/tours/it/content-tags.json) | 34 |
@@ -540,6 +573,7 @@ hold a link with the whole blueprint in it, which works without that site.
 |---|---|---|
 | English | [Article Metadata](https://playground.joomla.org/?blueprint-url=blueprints/tours/en/article-metadata.json) | 13 |
 | Deutsch | [Beitrag Metadaten](https://playground.joomla.org/?blueprint-url=blueprints/tours/de/article-metadata.json) | 13 |
+| Ελληνικά | [Μεταδεδομένα Άρθρου](https://playground.joomla.org/?blueprint-url=blueprints/tours/el/article-metadata.json) | 13 |
 | Español | [Metadatos del artículo](https://playground.joomla.org/?blueprint-url=blueprints/tours/es/article-metadata.json) | 13 |
 | Français | [Métadonnées de l'article](https://playground.joomla.org/?blueprint-url=blueprints/tours/fr/article-metadata.json) | 13 |
 | Italiano | [Metadata dell'articolo](https://playground.joomla.org/?blueprint-url=blueprints/tours/it/article-metadata.json) | 13 |
