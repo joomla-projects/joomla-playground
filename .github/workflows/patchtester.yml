@@ -1,0 +1,150 @@
+name: Patch Tester release
+
+# Every hour: is there a newer stable release of the Patch Tester (joomla-extensions/patchtester) than the playground
+# installs (web/public/blueprints/assets.json)? Then this workflow builds the playground with it and runs the browser
+# tests of the Patch Tester: installing it, Fetch Data, applying and reverting a pull request, the GitHub token.
+#
+# - They pass: it opens a pull request, merges it and starts "Deploy the playground".
+# - They fail: it opens the pull request and leaves it open. The playground keeps the version it has. While the
+#   branch patchtester/<version> exists, the workflow does not try that release again; delete the branch to retry.
+# - The build fails (a download that did not work, for instance): nothing changes, and the next run tries again.
+on:
+  schedule:
+    - cron: '23 * * * *'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: patchtester
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    outputs:
+      update: ${{ steps.check.outputs.update }}
+      version: ${{ steps.check.outputs.version }}
+
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+
+      - name: Look for a new release
+        id: check
+        run: |
+          node scripts/update-patchtester.mjs > update.log
+          cat update.log
+          version=$(sed -n 's/^version=//p' update.log)
+          update=$(sed -n 's/^changed=//p' update.log)
+
+          if [ "$update" = true ] && git ls-remote --exit-code --heads origin "patchtester/$version" > /dev/null; then
+            echo "The branch patchtester/$version exists already: see its pull request."
+            update=false
+          fi
+
+          echo "version=$version" >> "$GITHUB_OUTPUT"
+          echo "update=$update" >> "$GITHUB_OUTPUT"
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+
+  # Runs the new release, so this job may only read.
+  test:
+    needs: check
+    if: needs.check.outputs.update == 'true'
+    runs-on: ubuntu-latest
+    outputs:
+      passed: ${{ steps.tests.outcome == 'success' }}
+
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+
+      - uses: shivammathur/setup-php@v2
+        with:
+          php-version: '8.3'
+          extensions: pdo_sqlite, sqlite3, curl, zip, gd, intl, mbstring
+          coverage: none
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+
+      - name: Cache the Joomla packages
+        uses: actions/cache@v4
+        with:
+          path: .cache
+          key: joomla-bundles-${{ hashFiles('joomla-versions.json') }}
+
+      - run: composer install --no-interaction --no-progress
+      - run: npm ci --no-audit --no-fund
+
+      - name: Take the new release
+        run: node scripts/update-patchtester.mjs "--version=$VERSION"
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          VERSION: ${{ needs.check.outputs.version }}
+
+      - name: Build the Joomla bundles and the playground
+        run: |
+          npm run bundle -- --development-optional
+          npm run web:build
+
+      # Twice if needed: a slow runner should not keep a good release out.
+      - name: Browser tests of the Patch Tester
+        id: tests
+        continue-on-error: true
+        run: npm run test:patchtester || npm run test:patchtester
+
+  publish:
+    needs: [check, test]
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+      pull-requests: write
+      actions: write
+
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+
+      - name: Open a pull request, and merge and deploy it if the tests passed
+        run: |
+          node scripts/update-patchtester.mjs "--version=$VERSION"
+          branch="patchtester/$VERSION"
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git switch -c "$branch"
+          git commit -am "Patch Tester $VERSION"
+          git push origin "$branch"
+
+          release="https://github.com/joomla-extensions/patchtester/releases/tag/$VERSION"
+          run="$GITHUB_SERVER_URL/$GITHUB_REPOSITORY/actions/runs/$GITHUB_RUN_ID"
+
+          if [ "$PASSED" = true ]; then
+            result="The browser tests of the Patch Tester passed with it ($run), so the workflow merges this and deploys the playground."
+          else
+            result="**The browser tests of the Patch Tester failed with it** ($run). The playground keeps the version it has until this is solved. To let the workflow try again, close this pull request and delete its branch."
+          fi
+
+          url=$(gh pr create --base main --head "$branch" --title "Patch Tester $VERSION" --body "The playground installs [Patch Tester $VERSION]($release).
+
+          $result")
+          echo "$url"
+
+          if [ "$PASSED" = true ]; then
+            gh pr merge "$url" --merge --delete-branch
+            gh workflow run pages.yml --ref main
+          fi
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          VERSION: ${{ needs.check.outputs.version }}
+          PASSED: ${{ needs.test.outputs.passed }}

@@ -19,7 +19,7 @@ sent to a server.
 - **Patch Tester:** <https://playground.joomla.org/?blueprint=patchtester>. Joomla with the
   [Patch Tester](https://github.com/joomla-extensions/patchtester) installed. Click **Fetch Data** to get the open
   pull requests of Joomla from GitHub, then **Apply Patch** to test one. Without a GitHub token, GitHub allows 60
-  requests an hour; one Fetch Data uses about four. Click **GitHub token…** in the toolbar and enter one: the
+  requests an hour; one Fetch Data uses about six. Click **GitHub token…** in the toolbar and enter one: the
   browser remembers it and gives it to the Patch Tester of every new playground. Use a fine-grained token with
   access to public repositories only (read-only) and no permissions, because the pages of the playground can read
   it, including the pull requests you test. Never put a token in a blueprint: anyone with the link can read it.
