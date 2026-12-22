@@ -724,6 +724,105 @@ describe('Blueprints', () => {
     }
   });
 
+  // The Patch Tester's own requests, answered here instead of by GitHub (no rate limit, always the same pull request).
+  // New releases of the Patch Tester go live without a review when these tests pass (patchtester.yml).
+  test('the Patch Tester fetches the pull requests, applies one and reverts it', async () => {
+    const tab = await context.newPage();
+    const file = 'components/com_ajax/ajax.php';
+    const added = 'components/com_ajax/added-by-the-pull-request.txt';
+    const patched = '<?php // Patched by the test pull request.\n';
+    const pullRequest = {
+      number: 12345,
+      title: 'A test pull request',
+      body: 'What it does',
+      html_url: 'https://github.com/joomla/joomla-cms/pull/12345',
+      draft: false,
+      labels: [{ name: 'PR-6.2-dev', color: 'e25f9b' }],
+      base: { ref: '6.2-dev' },
+      head: { ref: 'a-branch', sha: 'a'.repeat(40), user: { login: 'someone' }, repo: { name: 'joomla-cms' } },
+    };
+    const changes = [
+      { filename: file, status: 'modified', sha: 'b'.repeat(40) },
+      { filename: added, status: 'added', sha: 'c'.repeat(40) },
+    ];
+    const unexpected = [];
+    const blockedHeaders = new Set();
+
+    await tab.route('https://api.github.com/**', (route) => {
+      const url = new URL(route.request().url());
+      const repository = '/repos/joomla/joomla-cms/pulls';
+      const pageOne = (url.searchParams.get('page') ?? '1') === '1';
+      let body;
+
+      // GitHub allows only certain request headers from a browser. The browser does not check that for an answer
+      // of this test, so a new one in the Patch Tester would only fail on the public playground.
+      for (const name of Object.keys(route.request().headers())) {
+        if (name.startsWith('x-') && !['x-github-api-version', 'x-requested-with'].includes(name)) {
+          blockedHeaders.add(name);
+        }
+      }
+
+      if (url.pathname === '/rate_limit') {
+        body = { resources: { core: { limit: 60, remaining: 50, reset: 2000000000 } } };
+      } else if (url.pathname === repository) {
+        body = pageOne ? [pullRequest] : [];
+      } else if (url.pathname === `${repository}/12345`) {
+        body = pullRequest;
+      } else if (url.pathname === `${repository}/12345/files`) {
+        body = pageOne ? changes : [];
+      } else if (url.pathname.startsWith('/repos/someone/joomla-cms/contents/')) {
+        body = { encoding: 'base64', content: Buffer.from(patched).toString('base64') };
+      } else {
+        unexpected.push(url.href);
+
+        return route.fulfill({ status: 404, headers: { 'Access-Control-Allow-Origin': '*' }, json: { message: 'Not Found' } });
+      }
+
+      return route.fulfill({ headers: { 'Access-Control-Allow-Origin': '*' }, json: body });
+    });
+
+    const read = (path) =>
+      tab.evaluate((path) => window.joomlaPlaygroundSite('read', { path }).then((result) => result.text, (error) => error.code), path);
+
+    try {
+      await waitForPlaygroundAt(tab, `${appUrl}?blueprint=patchtester`);
+
+      // Fetch Data: the list shows the pull request.
+      const frame = await (await tab.waitForSelector('#joomla')).contentFrame();
+
+      await frame.locator('button:has-text("Fetch Data")').first().click({ timeout: 60000 });
+      await frame.waitForSelector('text=A test pull request', { timeout: 60000 });
+
+      // The toolbar's button, with the Patch Tester's tasks.
+      await waitForPlaygroundAt(tab, `${appUrl}?pr=12345&method=patchtester`);
+
+      const original = await read(file);
+
+      assert.ok(original.includes('com_ajax'), original);
+
+      for (const [button, contents] of [['Apply patch', [patched, patched]], ['Revert patch', [original, 'NOT_FOUND']]]) {
+        await tab.waitForSelector(`#pull-request-toggle:not([disabled]):has-text("${button}")`, { timeout: 60000 });
+        await tab.click('#pull-request-toggle');
+        await tab.waitForFunction(
+          (button) => {
+            const toggle = document.querySelector('#pull-request-toggle');
+
+            return document.querySelector('#status.error') || (!toggle.disabled && toggle.textContent !== button);
+          },
+          button,
+          { timeout: 120000 }
+        );
+        assert.match(await tab.locator('#status').textContent(), button === 'Apply patch' ? /PR #12345 applied/ : /PR #12345 reverted/);
+        assert.deepEqual([await read(file), await read(added)], contents);
+      }
+
+      assert.deepEqual(unexpected, [], 'Requests to GitHub this test does not know');
+      assert.deepEqual([...blockedHeaders], [], "Request headers GitHub's CORS rules may not allow");
+    } finally {
+      await tab.close();
+    }
+  });
+
   test('?pr= opens the site with the Patch Tester and a button to apply the pull request', async () => {
     const tab = await context.newPage();
 

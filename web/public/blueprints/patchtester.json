@@ -11,7 +11,7 @@
   "steps": [
     {
       "step": "installExtension",
-      "url": "assets/patchtester/com_patchtester.zip"
+      "url": "assets/patchtester/pkg_patchtester.zip"
     }
   ]
 }

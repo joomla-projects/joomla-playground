@@ -107,6 +107,11 @@ listed in `web/public/blueprints/assets.json`. `npm run bundle` downloads them i
   starts from the export while the blueprint is unchanged; otherwise, or with `&fresh=1`, it runs the blueprint.
 - The Pages workflow builds the demos. It also runs every day, and then deploys only when main or one of the
   repositories in `assets.json` has a new commit since the last deploy (remembered in the Actions cache).
+- **New Patch Tester releases** go live by themselves. The **Patch Tester release** workflow
+  (`.github/workflows/patchtester.yml`) looks every hour for a newer stable release
+  (`npm run patchtester:version`, `scripts/update-patchtester.mjs`), builds the playground with it and runs
+  `npm run test:patchtester`. When those tests pass, it opens a pull request, merges it and deploys. When they
+  fail, the pull request stays open and the playground keeps the version it has.
 - `folder` repacks one folder of a GitHub archive as an installable package.
 - `patches` correct known bugs of a package until its author fixes them; each says why. A patch whose text is
   gone is skipped with a notice, so a fix upstream does not break the build.
