@@ -189,9 +189,8 @@
 
     #info {
       display: inline-block;
-      min-inline-size: min(36ch, calc(100dvw - 32px));
+      min-inline-size: min(36ch, 100%);
       min-block-size: 1lh;
-      white-space: nowrap;
     }
 
     #pull-request:not([hidden]) { display: contents; }
@@ -467,165 +466,179 @@
     #loading.error #loading-status { color: var(--danger); }
     #loading.error joomla-core-loader { visibility: hidden; }
 
-    /* Toolbar container */
+    /* The toolbar collapses completely. A tab below its centre opens and closes it: it hangs over the site, shallow enough
+       to leave the text of Joomla's own header readable on a wide screen. */
     #playground-toolbar {
       position: relative;
       z-index: 10;
       flex-shrink: 0;
-    }
-
-    /* Remove the default disclosure marker */
-    #playground-toolbar summary {
-      position: absolute;
-      top: 0;
-      left: 50%;
-      transform: translateX(-50%);
-      z-index: 2;
-
-      padding: 3px 14px;
-      border: 1px solid var(--muted);
-      border-top: 0;
-      border-radius: 0 0 6px 6px;
-
       background: var(--bar);
       color: var(--bar-text);
+    }
+
+    #playground-toolbar summary {
+      position: absolute;
+      inset-block-start: 100%;
+      inset-inline: 0;
+      display: flex;
+      align-items: center;
+      inline-size: fit-content;
+      block-size: max(24px, 1.5rem);
+      margin-inline: auto;
+      padding-inline: 14px;
+      border: 1px solid var(--muted);
+      border-block-start: 0;
+      border-radius: 0 0 6px 6px;
+      background: var(--bar);
       font-size: 0.75rem;
-      cursor: pointer;
       list-style: none;
       white-space: nowrap;
+      cursor: pointer;
     }
 
-    #playground-toolbar summary::-webkit-details-marker {
-      display: none;
-    }
+    #playground-toolbar summary::-webkit-details-marker { display: none; }
+    #playground-toolbar summary:hover .label { text-decoration: underline; }
 
-    /* Keyboard focus */
     #playground-toolbar summary:focus-visible {
       outline: 2px solid var(--accent);
-      outline-offset: 2px;
+      outline-offset: -2px;
     }
 
-    /* Labels */
-    #playground-toolbar .hide-label {
-      display: none;
+    #playground-toolbar .label::after {
+      content: " ▾";
+      content: " ▾" / "";
     }
 
-    #playground-toolbar[open] .show-label {
-      display: none;
+    #playground-toolbar[open] .label::after {
+      content: " ▴";
+      content: " ▴" / "";
     }
 
-    #playground-toolbar[open] .hide-label {
-      display: inline;
-    }
+    #playground-toolbar:not([open]) .hide-label,
+    #playground-toolbar[open] .show-label { display: none; }
 
-    /* Expanded toolbar */
-    #playground-toolbar[open] summary {
-      top: 100%;
-    }
+    /* Slides open and closed: a grid row can animate to the height of its content in every browser that knows
+       ::details-content (Firefox has no interpolate-size); elsewhere it just switches. */
+    @media (prefers-reduced-motion: no-preference) {
+      #playground-toolbar::details-content {
+        display: grid;
+        grid-template-columns: minmax(0, 1fr);
+        grid-template-rows: minmax(0, 0fr);
+        overflow: clip;
+        transition: grid-template-rows 0.35s ease-in-out, content-visibility 0.35s allow-discrete;
+      }
 
-    /* Collapsed toolbar */
-    #playground-toolbar:not([open]) header {
-      display: none;
+      #playground-toolbar[open]::details-content { grid-template-rows: minmax(0, 1fr); }
     }
   </style>
 </head>
 <body>
   <details id="playground-toolbar" open>
-    <summary>
-      <span class="show-label">Joomla Playground</span>
-      <span class="hide-label">Hide Toolbar</span>
-    </summary>
-    <header>
-      <div class="toolbar">
-        <h1><a href="overview/" target="_blank" rel="noopener" title="Overview: demos, guided tours, testing pull requests (opens in a new tab)">Joomla Playground<span class="visually-hidden"> (opens in a new tab)</span></a></h1>
-        <button id="open-site" type="button" disabled>Site</button>
-        <button id="open-admin" type="button" disabled>Administrator</button>
+  <summary>
+    <span class="label show-label">Show Playground Toolbar</span>
+    <span class="label hide-label">Hide Playground Toolbar</span>
+  </summary>
+  <script>
+    // Collapsed by the visitor before (see main.js): here, before the first paint, so the page does not jump.
+    try {
+      document.querySelector('#playground-toolbar').open = localStorage.getItem('joomla-playground-toolbar') !== 'collapsed';
+    } catch {
+      // No storage: the toolbar starts open.
+    }
+  </script>
+  <header>
+    <div class="toolbar">
+      <h1><a href="overview/" target="_blank" rel="noopener" title="Overview: demos, guided tours, testing pull requests (opens in a new tab)">Joomla Playground<span class="visually-hidden"> (opens in a new tab)</span></a></h1>
+      <button id="open-site" type="button" disabled>Site</button>
+      <button id="open-admin" type="button" disabled>Administrator</button>
+      <span class="separator" aria-hidden="true"></span>
+      <button id="new-site" type="button" disabled title="Start a new, empty playground">New</button>
+      <button id="reset-site" type="button" disabled title="Throw this playground away and start again from the same link">Start over</button>
+      <button id="save-site" type="button" disabled title="Keep this playground in your browser">Save…</button>
+      <button id="export-site" type="button" disabled title="Download the whole site as a zip">Export</button>
+      <button id="import-site" type="button" disabled title="Start a playground from an exported zip">Import…</button>
+      <input id="import-file" type="file" accept=".zip,application/zip" hidden>
+      <button id="sites-menu" type="button" popovertarget="sites-list">My sites</button>
+      <ul id="sites-list" popover="auto"></ul>
+      <button id="mail" type="button" disabled title="The mails this site sent: they are caught, not delivered">Mail <span id="mail-count"></span></button>
+      <span id="pull-request" hidden>
         <span class="separator" aria-hidden="true"></span>
-        <button id="new-site" type="button" disabled title="Start a new, empty playground">New</button>
-        <button id="reset-site" type="button" disabled title="Throw this playground away and start again from the same link">Start over</button>
-        <button id="save-site" type="button" disabled title="Keep this playground in your browser">Save…</button>
-        <button id="export-site" type="button" disabled title="Download the whole site as a zip">Export</button>
-        <button id="import-site" type="button" disabled title="Start a playground from an exported zip">Import…</button>
-        <input id="import-file" type="file" accept=".zip,application/zip" hidden>
-        <button id="sites-menu" type="button" popovertarget="sites-list">My sites</button>
-        <ul id="sites-list" popover="auto"></ul>
-        <button id="mail" type="button" disabled title="The mails this site sent: they are caught, not delivered">Mail <span id="mail-count"></span></button>
-        <span id="pull-request" hidden>
-          <span class="separator" aria-hidden="true"></span>
-          <a id="pull-request-link" target="_blank" rel="noopener"></a>
-          <button id="pull-request-toggle" type="button" disabled></button>
-        </span>
-        <button id="github-token" type="button" disabled hidden title="The GitHub token the Patch Tester uses: remembered in this browser for every new playground">GitHub token…</button>
-        <span class="versions">
-          <label class="version" for="joomla-version">Joomla <select id="joomla-version" disabled title="Joomla version"></select></label>
-          <label class="version" for="php-version">PHP <select id="php-version" disabled title="PHP version (WebAssembly)"></select></label>
-        </span>
-      </div>
-      <div class="statusbar">
-        <span id="status" role="status" aria-live="polite" aria-atomic="true">Loading</span>
-        <span class="credentials"><span id="credentials-label">Super User:</span> <span id="credentials">…</span></span>
-        <span id="info"></span>
-      </div>
-    </header>
+        <a id="pull-request-link" target="_blank" rel="noopener"></a>
+        <button id="pull-request-toggle" type="button" disabled></button>
+      </span>
+      <button id="github-token" type="button" disabled hidden title="The GitHub token the Patch Tester uses: remembered in this browser for every new playground">GitHub token…</button>
+      <span class="versions">
+        <label class="version" for="joomla-version">Joomla <select id="joomla-version" disabled title="Joomla version"></select></label>
+        <label class="version" for="php-version">PHP <select id="php-version" disabled title="PHP version (WebAssembly)"></select></label>
+      </span>
+    </div>
+    <div class="statusbar">
+      <span id="status">Loading</span>
+      <span class="credentials"><span id="credentials-label">Super User:</span> <span id="credentials">…</span></span>
+      <span id="info"></span>
+    </div>
+  </header>
   </details>
-    <main id="stage">
-      <iframe id="joomla" title="Joomla"></iframe>
-      <div id="loading">
-        <joomla-core-loader inline size="160" color="transparent" aria-hidden="true"></joomla-core-loader>
-        <p id="loading-status">Loading</p>
+  <!-- Says what #status shows, for screen readers: outside the toolbar, so also while that is collapsed. -->
+  <p id="announcer" class="visually-hidden" role="status" aria-live="polite" aria-atomic="true"></p>
+  <main id="stage">
+    <iframe id="joomla" title="Joomla"></iframe>
+    <div id="loading">
+      <joomla-core-loader inline size="160" color="transparent" aria-hidden="true"></joomla-core-loader>
+      <p id="loading-status">Loading</p>
+    </div>
+  </main>
+  <dialog id="mail-dialog" closedby="any" aria-labelledby="mail-dialog-title">
+    <header>
+      <h1 id="mail-dialog-title">Mail sent by this playground</h1>
+      <form method="dialog"><button type="submit">Close</button></form>
+    </header>
+    <div class="body">
+      <ul id="mail-list"></ul>
+      <div id="mail-view">
+        <dl id="mail-headers"></dl>
+        <pre id="mail-text"></pre>
       </div>
-    </main>
-    <dialog id="mail-dialog" closedby="any" aria-labelledby="mail-dialog-title">
-      <header>
-        <h1 id="mail-dialog-title">Mail sent by this playground</h1>
-        <form method="dialog"><button type="submit">Close</button></form>
-      </header>
-      <div class="body">
-        <ul id="mail-list"></ul>
-        <div id="mail-view">
-          <dl id="mail-headers"></dl>
-          <pre id="mail-text"></pre>
-        </div>
+    </div>
+  </dialog>
+  <dialog id="token-dialog" closedby="any" aria-labelledby="token-dialog-title">
+    <header>
+      <h1 id="token-dialog-title">GitHub token for the Patch Tester</h1>
+      <form method="dialog"><button type="submit">Close</button></form>
+    </header>
+    <form id="token-form" class="body" method="dialog">
+      <p>
+        The Patch Tester asks GitHub for the pull requests and their files. With a token, GitHub allows it far more
+        requests. This browser remembers the token on this computer and gives it to every new playground with the Patch
+        Tester, so you enter it once.
+      </p>
+      <p>
+        <strong>Use a token without permissions.</strong> The pages of this site can read it, and that includes the pull
+        requests you test. Make a
+        <a href="https://github.com/settings/personal-access-tokens/new" target="_blank" rel="noopener">fine-grained token</a>
+        with access to public repositories only (read-only) and no further permissions: then it gives nothing beyond the
+        higher rate limit.
+      </p>
+      <label for="token-input">Token</label>
+      <input id="token-input" type="password" autocomplete="off" spellcheck="false" placeholder="github_pat_…" aria-describedby="token-state token-error">
+      <span id="token-state"></span>
+      <span id="token-error" role="alert"></span>
+      <div class="actions">
+        <button id="token-forget" type="button">Forget</button>
+        <button id="token-save" type="submit" value="save">Save</button>
       </div>
-    </dialog>
-    <dialog id="token-dialog" closedby="any" aria-labelledby="token-dialog-title">
-      <header>
-        <h1 id="token-dialog-title">GitHub token for the Patch Tester</h1>
-        <form method="dialog"><button type="submit">Close</button></form>
-      </header>
-      <form id="token-form" class="body" method="dialog">
-        <p>
-          The Patch Tester asks GitHub for the pull requests and their files. With a token, GitHub allows it far more
-          requests. This browser remembers the token on this computer and gives it to every new playground with the Patch
-          Tester, so you enter it once.
-        </p>
-        <p>
-          <strong>Use a token without permissions.</strong> The pages of this site can read it, and that includes the pull
-          requests you test. Make a
-          <a href="https://github.com/settings/personal-access-tokens/new" target="_blank" rel="noopener">fine-grained token</a>
-          with access to public repositories only (read-only) and no further permissions: then it gives nothing beyond the
-          higher rate limit.
-        </p>
-        <label for="token-input">Token</label>
-        <input id="token-input" type="password" autocomplete="off" spellcheck="false" placeholder="github_pat_…" aria-describedby="token-state token-error">
-        <span id="token-state"></span>
-        <span id="token-error" role="alert"></span>
-        <div class="actions">
-          <button id="token-forget" type="button">Forget</button>
-          <button id="token-save" type="submit" value="save">Save</button>
-        </div>
-      </form>
-    </dialog>
-    <dialog id="ask-dialog" closedby="any" aria-labelledby="ask-message">
-      <form class="body" method="dialog">
-        <p id="ask-message"></p>
-        <input id="ask-input" type="text" autocomplete="off" aria-labelledby="ask-message" hidden>
-        <div class="actions">
-          <button id="ask-cancel" type="button">Cancel</button>
-          <button id="ask-confirm" type="submit" value="confirm">OK</button>
-        </div>
-      </form>
-    </dialog>
-    <script type="module" src="./src/main.js"></script>
+    </form>
+  </dialog>
+  <dialog id="ask-dialog" closedby="any" aria-labelledby="ask-message">
+    <form class="body" method="dialog">
+      <p id="ask-message"></p>
+      <input id="ask-input" type="text" autocomplete="off" aria-labelledby="ask-message" hidden>
+      <div class="actions">
+        <button id="ask-cancel" type="button">Cancel</button>
+        <button id="ask-confirm" type="submit" value="confirm">OK</button>
+      </div>
+    </form>
+  </dialog>
+  <script type="module" src="./src/main.js"></script>
 </body>
 </html>

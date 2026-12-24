@@ -65,6 +65,39 @@ describe('Joomla Playground in the browser', () => {
     server?.kill();
   });
 
+  test('the toolbar collapses to a small tab, remembers it, and opens for an error', async () => {
+    const context = await browser.newContext();
+
+    try {
+      const tab = await context.newPage();
+      const toolbar = tab.locator('#playground-toolbar');
+      const status = tab.locator('#status');
+      const gap = () => tab.evaluate(() => document.querySelector('#stage').getBoundingClientRect().top
+        - document.querySelector('#playground-toolbar summary').getBoundingClientRect().bottom);
+
+      await tab.goto(`${appUrl}?joomla=3`);
+      await tab.waitForSelector('#status.error', { timeout: 60000 });
+      assert.ok(await status.isVisible());
+      assert.ok((await gap()) >= -25);
+
+      await toolbar.locator('summary').press('Enter');
+      await status.waitFor({ state: 'hidden' });
+      assert.ok((await gap()) >= -25);
+      // Screen readers still get the messages.
+      assert.match(await tab.getByRole('alert').textContent(), /Joomla 3 is not available/);
+
+      // The next playground starts collapsed; its error opens the toolbar, but is not the visitor's choice.
+      await tab.goto(`${appUrl}overview/`);
+      assert.equal(await tab.evaluate(() => localStorage.getItem('joomla-playground-toolbar')), 'collapsed');
+      await tab.goto(`${appUrl}?joomla=3`);
+      await tab.waitForSelector('#status.error', { timeout: 60000 });
+      assert.ok(await status.isVisible());
+      assert.equal(await tab.evaluate(() => localStorage.getItem('joomla-playground-toolbar')), 'collapsed');
+    } finally {
+      await context.close();
+    }
+  });
+
   test('boots, logs in and shows the administrator dashboard', async () => {
     const frame = await joomlaFrame();
 

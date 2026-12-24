@@ -91,6 +91,9 @@ The toolbar above the site:
 | **Import…** | Start a playground from such a zip, e.g. one someone sent you. |
 | **GitHub token…** | With the Patch Tester: the GitHub token the browser remembers for it (see the Patch Tester above). |
 
+**Hide Playground Toolbar** collapses it, for more room to work; **Show Playground Toolbar** brings it back. The browser remembers your
+choice, and an error opens the toolbar.
+
 On the right:
 - **Joomla** switches the Joomla version (6.3-dev, 6.2-dev, 6.2, 5.4-dev or 5.4): a new temporary playground starts
   with it. The `-dev` versions are nightly builds of Joomla's branches. 6.3-dev is the development branch: the next
