@@ -72,7 +72,9 @@ self.addEventListener('fetch', (event) => {
     return;
   }
 
-  const [, scope, major, minor, patch, path = '/'] = match;
+  const [, scope, major, minor, patch] = match;
+  // Web servers read several slashes as one, and so must this: Joomla has scripts that ask for //media/...
+  const path = (match[5] ?? '/').replace(/\/{2,}/g, '/');
 
   if (path.startsWith('/media/')) {
     event.respondWith(

@@ -129,6 +129,22 @@ describe('Joomla Playground in the browser', () => {
     assert.match(stylesheet.type, /text\/css/);
   });
 
+  test('serves a media file whose address has a double slash, as web servers do', async () => {
+    // Joomla's own scripts make such addresses, e.g. for the flag of a content language (issue #104).
+    const sizes = await page.evaluate(async (siteUrl) => {
+      const size = async (path) => (await (await fetch(`${siteUrl}${path}`)).arrayBuffer()).byteLength;
+
+      return [
+        await size('/media/mod_languages/images/br_fr.gif'),
+        await size('//media/mod_languages/images/br_fr.gif'),
+        await size('/media//mod_languages/images/br_fr.gif'),
+      ];
+    }, playground.siteUrl);
+
+    assert.ok(sizes[0] > 0);
+    assert.deepEqual(sizes, [sizes[0], sizes[0], sizes[0]]);
+  });
+
   test('catches the mail Joomla sends and shows it under Mail', async () => {
     // Global Configuration's "Send Test Mail", as its button does it: JSON with the mail settings and the form token.
     const answer = await page.evaluate(async (siteUrl) => {
