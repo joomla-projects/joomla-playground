@@ -19,7 +19,9 @@ const base = new URL('./', location.href);
 const corsProxy = import.meta.env.VITE_CORS_PROXY || null;
 
 const elements = {
+  toolbar: document.querySelector('#playground-toolbar'),
   status: document.querySelector('#status'),
+  announcer: document.querySelector('#announcer'),
   loading: document.querySelector('#loading'),
   loadingStatus: document.querySelector('#loading-status'),
   frame: document.querySelector('#joomla'),
@@ -86,13 +88,29 @@ function setStatus(message, isError = false) {
   elements.status.textContent = message;
   elements.status.title = message;
   elements.status.classList.toggle('error', isError);
-  elements.status.setAttribute('role', isError ? 'alert' : 'status');
-  elements.status.setAttribute('aria-live', isError ? 'assertive' : 'polite');
+  elements.announcer.setAttribute('role', isError ? 'alert' : 'status');
+  elements.announcer.setAttribute('aria-live', isError ? 'assertive' : 'polite');
+  elements.announcer.textContent = message;
 
   // While the loader shows, it says the same.
   elements.loadingStatus.textContent = message;
   elements.loading.classList.toggle('error', isError);
+
+  // An error must not go unseen in a collapsed toolbar.
+  if (isError) {
+    elements.toolbar.open = true;
+  }
 }
+
+// Remember what the visitor chose, for the next playground (index.html applies it): most buttons reload the page.
+// On click, not on toggle: opening it for an error is not the visitor's choice. The click comes before the change.
+elements.toolbar.querySelector('summary').addEventListener('click', () => {
+  try {
+    localStorage.setItem('joomla-playground-toolbar', elements.toolbar.open ? 'collapsed' : 'open');
+  } catch {
+    // No storage: the choice lasts until the page reloads.
+  }
+});
 
 /**
  * Joomla's loader over the Joomla frame while a playground starts, until its first page has loaded.
