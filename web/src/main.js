@@ -270,8 +270,9 @@ async function saveSite() {
   try {
     const site = await freeSlug(title);
 
-    // Ask the browser not to evict the saved sites when storage runs low.
-    await navigator.storage.persist?.();
+    // Ask the browser not to evict the saved sites when storage runs low. Not awaited: Firefox asks the user for
+    // permission first, and saving does not need the answer.
+    navigator.storage.persist?.().catch(() => {});
     await call('save', { site, title });
 
     playground.site = site;
